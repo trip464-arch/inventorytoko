@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Inventory Toko Nelian</title>
+    <!-- Tailwind CSS via Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        
+        .demo-info {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body class="login-bg">
+    <div class="container mx-auto px-4">
+        <div class="login-card max-w-md w-full animate-fade-in">
+            <!-- Header -->
+            <div class="login-header">
+                <div class="flex justify-center items-center mb-4">
+                    <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                        <i class="fas fa-boxes text-white text-2xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-bold text-white">Inventory Toko Nelian</h1>
+                <p class="text-white/80 mt-2">Masuk ke dashboard admin</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="p-8">
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" placeholder="Username" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" name="remember" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="remember" class="ml-2 text-gray-700 text-sm">Ingat saya</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-login mb-4">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Masuk ke Dashboard
+                    </button>
+                    
+                    <div class="text-center">
+                        <a href="landing.html" class="text-blue-600 hover:text-blue-800 text-sm">
+                            <i class="fas fa-arrow-left mr-1"></i> Kembali ke halaman utama
+                        </a>
+                    </div>
+                </form>
+                
+                <!-- Demo Account Info -->
+                <div class="demo-info">
+                    <p class="text-sm text-blue-800 font-medium mb-2">
+                        <i class="fas fa-info-circle mr-2"></i>Informasi Login Demo
+                    </p>
+                    <p class="text-sm text-blue-700">Username: <code class="bg-blue-100 px-2 py-1 rounded">admin</code></p>
+                    <p class="text-sm text-blue-700 mt-1">Password: <code class="bg-blue-100 px-2 py-1 rounded">admin123</code></p>
+                    <p class="text-xs text-blue-600 mt-2">Gunakan kredensial di atas untuk mencoba sistem</p>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="bg-gray-50 p-4 text-center border-t">
+                <p class="text-gray-500 text-sm">&copy; 2023 Inventory Toko Nelian</p>
+                <p class="text-gray-400 text-xs mt-1">Sistem Manajemen Stok Terintegrasi</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation for demo
+            if (username === 'admin' && password === 'admin123') {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Memproses...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // Successful login
+                    alert('Login berhasil! Mengarahkan ke dashboard...');
+                    
+                    // Store login state in localStorage (for demo purposes)
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    localStorage.setItem('loginTime', new Date().toLocaleString());
+                    
+                    // Redirect to dashboard (index.html)
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                // Failed login
+                alert('Username atau password salah!\n\nGunakan:\nUsername: admin\nPassword: admin123');
+                
+                // Add error styling
+                document.getElementById('username').style.borderColor = '#ef4444';
+                document.getElementById('password').style.borderColor = '#ef4444';
+                
+                // Remove error styling after 2 seconds
+                setTimeout(() => {
+                    document.getElementById('username').style.borderColor = '#d1d5db';
+                    document.getElementById('password').style.borderColor = '#d1d5db';
+                }, 2000);
+            }
+        });
+        
+        // Auto-fill demo credentials (for easier testing)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if URL has demo parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const demo = urlParams.get('demo');
+            
+            if (demo === '1') {
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = 'admin123';
+                document.getElementById('remember').checked = true;
+            }
+            
+            // Check if user is already logged in
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                // Optional: Auto-redirect if already logged in
+                // window.location.href = 'index.html';
+            }
+        });
+        
+        // Add focus effects
+        const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.querySelector('i').style.color = '#3b82f6';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.querySelector('i').style.color = '#6b7280';
+            });
+        });
+    </script>
+</body>
+</html>

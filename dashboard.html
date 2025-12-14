@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Inventory Toko</title>
+    <!-- Tailwind CSS via Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .active-nav {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 50;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+            .overlay.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar untuk desktop -->
+        <div class="sidebar bg-white w-64 shadow-lg flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b">
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <i class="fas fa-boxes mr-2"></i>Inventory<span class="text-blue-800"></span>
+                </h1>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    </i>Toko Nelian<span class="text-blue-800"></span>
+                </h1>
+                <p class="text-gray-500 text-sm mt-1">Dashboard Admin</p>
+            </div>
+            
+            <!-- Navigasi -->
+            <nav class="flex-1 p-4">
+                <div class="mb-6">
+                    <h2 class="text-gray-500 text-xs uppercase font-semibold mb-2">Main Menu</h2>
+                    <ul>
+                        <li class="mb-2">
+                            <a href="#dashboard" class="nav-link flex items-center p-3 rounded-lg active-nav">
+                                <i class="fas fa-tachometer-alt w-6"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#master-data" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-database w-6"></i>
+                                <span>Master Data</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#barang-masuk" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-sign-in-alt w-6"></i>
+                                <span>Barang Masuk</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#barang-keluar" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt w-6"></i>
+                                <span>Barang Keluar</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#laporan" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-chart-bar w-6"></i>
+                                <span>Laporan</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h2 class="text-gray-500 text-xs uppercase font-semibold mb-2">Master Data</h2>
+                    <ul>
+                        <li class="mb-2">
+                            <a href="#kategori" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-tags w-6"></i>
+                                <span>Kategori</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#satuan" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-balance-scale w-6"></i>
+                                <span>Satuan</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#supplier" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-truck w-6"></i>
+                                <span>Supplier</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#customer" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-users w-6"></i>
+                                <span>Customer</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#barang" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-box w-6"></i>
+                                <span>Barang</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#stok-awal" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-layer-group w-6"></i>
+                                <span>Stok Awal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Footer sidebar -->
+            <div class="p-4 border-t">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="font-semibold">Admin</p>
+                        <p class="text-gray-500 text-sm">Toko Nelian</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay untuk mobile -->
+        <div class="overlay" id="overlay"></div>
+        
+        <!-- Konten utama -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold text-gray-800">Dashboard Inventory</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600 text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </div>
+                    <div class="hidden md:block">
+                        <p class="font-semibold">Admin Toko Nelian</p>
+                        <p class="text-gray-500 text-sm">Terakhir login: 10:30 WIB</p>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Konten dashboard -->
+            <main class="flex-1 overflow-y-auto p-4 md:p-6">
+                <!-- Bagian dashboard -->
+                <section id="dashboard-content">
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-bold text-gray-800">Dashboard Inventory</h1>
+                        <p class="text-gray-600">Selamat datang di sistem manajemen inventory toko</p>
+                    </div>
+                    
+                    <!-- Statistik cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow p-5 card-hover">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Total Barang</p>
+                                    <h3 class="text-2xl font-bold mt-2">1,254</h3>
+                                    <p class="text-green-500 text-sm mt-1">+12% dari bulan lalu</p>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-box text-blue-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-5 card-hover">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Stok Rendah</p>
+                                    <h3 class="text-2xl font-bold mt-2">23</h3>
+                                    <p class="text-red-500 text-sm mt-1">Perlu restock segera</p>
+                                </div>
+                                <div class="bg-red-100 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-5 card-hover">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Barang Masuk (Bulan ini)</p>
+                                    <h3 class="text-2xl font-bold mt-2">342</h3>
+                                    <p class="text-green-500 text-sm mt-1">+8% dari bulan lalu</p>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <i class="fas fa-sign-in-alt text-green-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-5 card-hover">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Barang Keluar (Bulan ini)</p>
+                                    <h3 class="text-2xl font-bold mt-2">289</h3>
+                                    <p class="text-blue-500 text-sm mt-1">+5% dari bulan lalu</p>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <i class="fas fa-sign-out-alt text-purple-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart dan tabel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Chart area -->
+                        <div class="bg-white rounded-xl shadow p-5">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-gray-800">Perbandingan Barang Masuk & Keluar</h3>
+                                <select class="border rounded-lg px-3 py-1 text-sm">
+                                    <option>Bulan ini</option>
+                                    <option>3 bulan terakhir</option>
+                                    <option>Tahun ini</option>
+                                </select>
+                            </div>
+                            <div class="h-64 flex items-center justify-center">
+                                <!-- Placeholder chart - akan diganti dengan chart library di implementasi nyata -->
+                                <div class="text-center">
+                                    <div class="flex items-end justify-center space-x-2 mb-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="bg-blue-500 w-10 h-40 rounded-t"></div>
+                                            <span class="text-sm mt-2">Masuk</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="bg-green-500 w-10 h-32 rounded-t"></div>
+                                            <span class="text-sm mt-2">Keluar</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="bg-blue-500 w-10 h-36 rounded-t"></div>
+                                            <span class="text-sm mt-2">Jan</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="bg-green-500 w-10 h-28 rounded-t"></div>
+                                            <span class="text-sm mt-2">Feb</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="bg-blue-500 w-10 h-44 rounded-t"></div>
+                                            <span class="text-sm mt-2">Mar</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-500">Grafik perbandingan barang masuk dan keluar</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Barang stok rendah -->
+                        <div class="bg-white rounded-xl shadow p-5">
+                            <h3 class="font-bold text-gray-800 mb-6">Barang Stok Rendah</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b">
+                                            <th class="text-left py-3 text-gray-600">Nama Barang</th>
+                                            <th class="text-left py-3 text-gray-600">Kategori</th>
+                                            <th class="text-left py-3 text-gray-600">Stok</th>
+                                            <th class="text-left py-3 text-gray-600">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3">Minyak Goreng 2L</td>
+                                            <td class="py-3">Sembako</td>
+                                            <td class="py-3">
+                                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">5</span>
+                                            </td>
+                                            <td class="py-3">
+                                                <button class="text-blue-600 text-sm">Restock</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3">Gula Pasir 1kg</td>
+                                            <td class="py-3">Sembako</td>
+                                            <td class="py-3">
+                                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">8</span>
+                                            </td>
+                                            <td class="py-3">
+                                                <button class="text-blue-600 text-sm">Restock</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3">Sabun Mandi</td>
+                                            <td class="py-3">Perlengkapan Mandi</td>
+                                            <td class="py-3">
+                                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">12</span>
+                                            </td>
+                                            <td class="py-3">
+                                                <button class="text-blue-600 text-sm">Restock</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3">Shampoo 200ml</td>
+                                            <td class="py-3">Perlengkapan Mandi</td>
+                                            <td class="py-3">
+                                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">3</span>
+                                            </td>
+                                            <td class="py-3">
+                                                <button class="text-blue-600 text-sm">Restock</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="py-3">Beras 5kg</td>
+                                            <td class="py-3">Sembako</td>
+                                            <td class="py-3">
+                                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">15</span>
+                                            </td>
+                                            <td class="py-3">
+                                                <button class="text-blue-600 text-sm">Restock</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Barang terbaru -->
+                    <div class="bg-white rounded-xl shadow p-5">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-gray-800">Barang Baru Ditambahkan</h3>
+                            <a href="#barang" class="text-blue-600 text-sm font-semibold">Lihat Semua</a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-semibold">Kopi Sachet</h4>
+                                        <p class="text-gray-500 text-sm">Minuman</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">45 stok</span>
+                                </div>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="font-bold">Rp 2.500</span>
+                                    <button class="text-blue-600 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-semibold">Teh Celup</h4>
+                                        <p class="text-gray-500 text-sm">Minuman</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">32 stok</span>
+                                </div>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="font-bold">Rp 1.800</span>
+                                    <button class="text-blue-600 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-semibold">Mie Instan</h4>
+                                        <p class="text-gray-500 text-sm">Makanan</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">78 stok</span>
+                                </div>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="font-bold">Rp 3.500</span>
+                                    <button class="text-blue-600 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-semibold">Pasta Gigi</h4>
+                                        <p class="text-gray-500 text-sm">Perlengkapan Mandi</p>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">28 stok</span>
+                                </div>
+                                <div class="mt-4 flex justify-between items-center">
+                                    <span class="font-bold">Rp 12.000</span>
+                                    <button class="text-blue-600 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Bagian master data (awalnya tersembunyi) -->
+                <section id="master-data-content" class="hidden">
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-bold text-gray-800">Master Data</h1>
+                        <p class="text-gray-600">Kelola data master sistem inventory</p>
+                    </div>
+                    
+                    <!-- Kategori master data -->
+                    <div class="bg-white rounded-xl shadow p-5">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-gray-800">Daftar Kategori</h3>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                <i class="fas fa-plus mr-2"></i>Tambah Kategori
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left py-3 text-gray-600">ID</th>
+                                        <th class="text-left py-3 text-gray-600">Nama Kategori</th>
+                                        <th class="text-left py-3 text-gray-600">Jumlah Barang</th>
+                                        <th class="text-left py-3 text-gray-600">Deskripsi</th>
+                                        <th class="text-left py-3 text-gray-600">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="master-data-table">
+                                    <!-- Data akan diisi via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                            <!-- Footer -->
+            <footer class="bg-white border-t p-4 text-center text-gray-600 text-sm">
+                <p>© 2023 Dashboard Admin Inventory Toko. Sistem manajemen inventori toko.</p>
+                <p class="mt-1">Dikembangkan dengan HTML, Tailwind CSS, dan JavaScript.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Data master untuk contoh
+        const masterData = [
+            { id: "K001", name: "Sembako", count: 45, desc: "Bahan makanan pokok" },
+            { id: "K002", name: "Minuman", count: 32, desc: "Minuman dalam kemasan" },
+            { id: "K003", name: "Perlengkapan Mandi", count: 28, desc: "Sabun, shampoo, pasta gigi" },
+            { id: "K004", name: "Makanan Ringan", count: 67, desc: "Snack dan makanan ringan" },
+            { id: "K005", name: "Perlengkapan Rumah", count: 23, desc: "Peralatan rumah tangga" }
+        ];
+        
+        // Fungsi untuk mengisi tabel master data
+        function populateMasterDataTable() {
+            const tableBody = document.getElementById('master-data-table');
+            tableBody.innerHTML = '';
+            
+            masterData.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3">${item.id}</td>
+                    <td class="py-3 font-medium">${item.name}</td>
+                    <td class="py-3">
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">${item.count} barang</span>
+                    </td>
+                    <td class="py-3 text-gray-600">${item.desc}</td>
+                    <td class="py-3">
+                        <button class="text-blue-600 mr-3">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="text-red-600">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Fungsi untuk navigasi
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = {
+                'dashboard': document.getElementById('dashboard-content'),
+                'master-data': document.getElementById('master-data-content')
+            };
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus active class dari semua nav links
+                    navLinks.forEach(nav => nav.classList.remove('active-nav'));
+                    
+                    // Tambah active class ke link yang diklik
+                    this.classList.add('active-nav');
+                    
+                    // Sembunyikan semua konten
+                    Object.values(sections).forEach(section => {
+                        if (section) section.classList.add('hidden');
+                    });
+                    
+                    // Tampilkan konten yang sesuai
+                    const target = this.getAttribute('href').substring(1);
+                    if (sections[target]) {
+                        sections[target].classList.remove('hidden');
+                        
+                        // Jika target adalah master-data, isi tabel
+                        if (target === 'master-data') {
+                            populateMasterDataTable();
+                        }
+                    }
+                    
+                    // Untuk mobile, tutup sidebar setelah memilih menu
+                    if (window.innerWidth < 768) {
+                        document.querySelector('.sidebar').classList.remove('active');
+                        document.getElementById('overlay').classList.remove('active');
+                    }
+                });
+            });
+        }
+        
+        // Fungsi untuk toggle sidebar di mobile
+        function setupMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            });
+            
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+        }
+        
+        // Inisialisasi ketika halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            setupNavigation();
+            setupMobileMenu();
+            populateMasterDataTable();
+            
+            // Tambahkan event listener untuk tombol restock
+            document.querySelectorAll('button:contains("Restock")').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Fitur restock akan membuka form barang masuk untuk produk ini.');
+                });
+            });
+            
+            // Simulasi loading data
+            console.log("Dashboard Inventory siap digunakan!");
+        });
+        
+        // Responsif untuk resize window
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768) {
+                document.querySelector('.sidebar').classList.remove('active');
+                document.getElementById('overlay').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
